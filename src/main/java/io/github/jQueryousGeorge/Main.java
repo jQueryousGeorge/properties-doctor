@@ -6,6 +6,8 @@ import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+// This program's goal is to analyse properties files and check for missing keys.
+
 public class Main {
     private static final Logger LOGGER =
             Logger.getLogger(Main.class.getName());
