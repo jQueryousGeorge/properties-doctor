@@ -9,11 +9,16 @@ import java.util.logging.Logger;
 // This program's goal is to analyse properties files and check for missing keys.
 
 public class Main {
+//    A Java `Logger` records runtime messages, errors, and diagnostic events so you
+//    can monitor and debug applications without relying on `System.out.println`
     private static final Logger LOGGER =
             Logger.getLogger(Main.class.getName());
+//    `io.github.jQueryousGeorge.Main`: The exact class
+//    containing the `main` method Java will execute first.
 
     public static void main(String[] args) {
         Properties props = new Properties();
+        LOGGER.info("Application starting...");
 
         try (InputStream input = Main.class.getClassLoader()
                 .getResourceAsStream("messages_en.properties")) {
