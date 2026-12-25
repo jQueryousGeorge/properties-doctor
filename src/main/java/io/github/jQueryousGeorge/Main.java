@@ -1,7 +1,9 @@
 package io.github.jQueryousGeorge;
 
+import java.io.BufferedReader;
+import java.nio.file.Files;
 import java.io.IOException;
-import java.io.InputStream;
+import java.nio.file.Path;
 import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -11,6 +13,22 @@ import java.util.logging.Logger;
 // Part 1 just focuses on Java methods to access my props files and list
 // the keys in those files. Simple.
 
+/* pieces:
+
+(A) ** Logger **: built-in class -> logs / records messages/events while an app runs.
+(B) ** Properties ** -> java class that acts as a collection; takes key-value pairs and stores them.
+(C) ** BufferedReader ** -> x
+
+*/
+
 public class Main {
-// tet
+    private final static Logger LOGGER = Logger.getLogger(
+            Main.class.getName()
+    );
+
+    public static void main(String[] args) throws IOException {
+        Properties props = new Properties();
+        Path filePath = Path.of("src/main/resources/messages_en.properties");
+
+    }
 }
