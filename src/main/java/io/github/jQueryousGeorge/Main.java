@@ -14,11 +14,18 @@ import java.util.logging.Logger;
 // the keys in those files. Simple.
 
 /* pieces:
-
+*
+*
 (A) ** Logger **: built-in class -> logs / records messages/events while an app runs.
+*
+*
 (B) ** Properties ** -> java class that acts as a collection; takes key-value pairs and stores them.
-(C) ** BufferedReader ** -> x
-
+>>> Applying it: the Properties will be used to store the keys from the properties files - sent to our Main,java program. -- I assume `Logger` will ask for the Properties values to log the data to the console(??).
+*
+*
+(C) ** BufferedReader ** -> Java class that wraps another `Reader` (like `FileReader` or `InputStreamReader`) to read text in chunks w/ an  in-memory buffer, cutting down on disk/stream reads.
+*
+*
 */
 
 public class Main {
