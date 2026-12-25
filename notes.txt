@@ -1,0 +1,262 @@
+### Builds + Maven ###
+
+- Maven automatically bundles everything inside `src/main/resources` into your compiled `target/classes` folder (and final JAR file). Keeping `notes.txt` in the **root** prevents personal notes from shipping with your code.
+
+- **Clean builds**: Never put files inside `target/`, because Maven wipes and recreates that folder every time you run a clean build (`mvn clean`).
+
+---
+
+### `mvn` Commands - Usage ###
+
+`mvn build` is not a valid Maven command -- you should instead run `mvn clean compile` (or `mvn clean package`) instead.
+
+Maven uses specific lifecycle phases rather than a generic build
+command. You can run these directly in iTerm from your ~/GitHub/properties-doctor directory (or use the Maven wrapper `./mvnw` included in your project):
+  • `mvn clean compile`: Deletes the target folder, compiles Main.java into `target/classes`, and copies `messages_en.properties` and `messages_fr.properties` there.
+  • `mvn clean test-compile`: Compiles both your main code and anything inside `src/test/java`.
+  • `mvn clean package`: Compiles everything, runs any unit tests, and bundles the compiled classes and resources into a .jar file inside `target/`.
+
+(Tip: This project has a `.mvn` folder, which means we can also run
+`./mvnw clean compile` if you ever want to use the project's local Maven wrapper instead of a globally installed `mvn` command.).
+*** I tried the above, but had issues. Will investigate.
+
+---
+
+### homebrew mvn install notes ###
+
+```zsh
+    ~/GitHub/properties-doctor   part1-listKeysinPropsFile +1 !3                                 ✔
+❯ mvn clean package
+zsh: command not found: mvn
+
+    ~/GitHub/properties-doctor   part1-listKeysinPropsFile +1 !3                             127 ✘
+❯ ./mvnw clean package
+zsh: no such file or directory: ./mvnw
+
+    ~/GitHub/properties-doctor   part1-listKeysinPropsFile +1 !3                             127 ✘
+❯ ls -la ./*
+-rw-r--r--@ 1 tscudamore  staff  1454 Dec 25 13:50 ./notes.txt
+-rw-r--r--@ 1 tscudamore  staff   672 Dec 25 02:54 ./pom.xml
+
+./src:
+total 0
+drwxr-xr-x@  4 tscudamore  staff  128 Dec 25 02:54 .
+drwxr-xr-x@ 10 tscudamore  staff  320 Dec 25 13:50 ..
+drwxr-xr-x@  4 tscudamore  staff  128 Dec 25 02:54 main
+drwxr-xr-x@  3 tscudamore  staff   96 Dec 25 02:54 test
+
+./target:
+total 0
+drwxr-xr-x@  4 tscudamore  staff  128 Dec 25 02:55 .
+drwxr-xr-x@ 10 tscudamore  staff  320 Dec 25 13:50 ..
+drwxr-xr-x@  5 tscudamore  staff  160 Dec 25 13:27 classes
+drwxr-xr-x@  3 tscudamore  staff   96 Dec 25 02:55 generated-sources
+
+    ~/GitHub/properties-doctor   part1-listKeysinPropsFile +1 !3                                 ✔
+❯ brew install maven
+
+==> Downloading Homebrew API data
+✔︎ JSON API packages.arm64_golden_gate.jws.json                                 Downloaded   17.5MB/ 17.5MB
+==> Downloading bottle manifests
+✔︎ Bottle Manifest maven (3.10.3)                                               Verified    191.6KB/191.6KB
+==> Would install 1 formula:
+maven 3.10.3 (9.4MB)
+==> Would install 31 dependencies for maven:
+brotli        1.2.1
+libpng        1.6.59
+freetype      2.15.0
+giflib        6.1.3
+json-c        0.19
+libunistring  1.5
+gettext       1.0
+fontconfig    2.18.4
+pcre2         10.50
+glib          2.90.3
+xorgproto     2026.1
+libxau        1.0.12
+libxdmcp      1.1.5
+libxcb        1.17.0
+libx11        1.8.14
+libxext       1.3.7
+libxrender    0.9.13
+lzo           2.10
+pixman        0.46.4
+cairo         1.18.6
+graphite2     1.3.15
+icu4c@79      79.1
+harfbuzz      15.2.0
+jpeg-turbo    3.2.2
+webp          1.6.0
+xz            5.8.5
+lz4           1.11.1
+zstd          1.6.0
+libtiff       4.7.2
+little-cms2   2.20
+openjdk       27.0.1.1
+==> Do you want to proceed with the installation? [y/n]
+==> Fetching downloads for: maven
+✔︎ Bottle Manifest brotli (1.2.1)                                               Verified     15.4KB/ 15.4KB
+✔︎ Bottle Manifest libpng (1.6.59)                                              Verified     15.4KB/ 15.4KB
+✔︎ Bottle Manifest freetype (2.15.0)                                            Verified     17.3KB/ 17.3KB
+✔︎ Bottle Manifest giflib (6.1.3)                                               Verified     26.0KB/ 26.0KB
+✔︎ Bottle Manifest json-c (0.19)                                                Verified     14.7KB/ 14.7KB
+✔︎ Bottle Manifest libunistring (1.5)                                           Verified     15.7KB/ 15.7KB
+✔︎ Bottle Manifest gettext (1.0)                                                Verified     22.9KB/ 22.9KB
+✔︎ Bottle Manifest fontconfig (2.18.4)                                          Verified     22.7KB/ 22.7KB
+✔︎ Bottle Manifest pcre2 (10.50)                                                Verified     15.5KB/ 15.5KB
+✔︎ Bottle Manifest glib (2.90.3)                                                Verified     21.0KB/ 21.0KB
+✔︎ Bottle Manifest xorgproto (2026.1)                                           Verified     16.1KB/ 16.1KB
+✔︎ Bottle Manifest libxau (1.0.12)                                              Verified     15.8KB/ 15.8KB
+✔︎ Bottle Manifest libxdmcp (1.1.5)                                             Verified     15.8KB/ 15.8KB
+✔︎ Bottle Manifest libxcb (1.17.0)                                              Verified     19.6KB/ 19.6KB
+✔︎ Bottle Manifest libx11 (1.8.14)                                              Verified     20.3KB/ 20.3KB
+✔︎ Bottle Manifest libxext (1.3.7)                                              Verified     19.7KB/ 19.7KB
+✔︎ Bottle Manifest libxrender (0.9.13)                                          Verified     20.6KB/ 20.6KB
+✔︎ Bottle Manifest lzo (2.10)                                                   Verified     14.8KB/ 14.8KB
+✔︎ Bottle Manifest pixman (0.46.4)                                              Verified     14.9KB/ 14.9KB
+✔︎ Bottle Manifest cairo (1.18.6)                                               Verified     33.3KB/ 33.3KB
+✔︎ Bottle Manifest graphite2 (1.3.15)                                           Verified     14.9KB/ 14.9KB
+✔︎ Bottle Manifest icu4c@79 (79.1)                                              Verified     58.1KB/ 58.1KB
+✔︎ Bottle Manifest harfbuzz (15.2.0)                                            Verified     37.9KB/ 37.9KB
+✔︎ Bottle json-c (0.19)                                                         Downloaded  107.0KB/107.0KB
+✔︎ Bottle brotli (1.2.1)                                                        Downloaded  791.9KB/791.9KB
+✔︎ Bottle Manifest jpeg-turbo (3.2.2)                                           Verified     15.6KB/ 15.6KB
+✔︎ Bottle Manifest webp (1.6.0)                                                 Verified     22.8KB/ 22.8KB
+✔︎ Bottle Manifest xz (5.8.5)                                                   Verified     15.8KB/ 15.8KB
+✔︎ Bottle Manifest lz4 (1.11.1)                                                 Verified     15.5KB/ 15.5KB
+✔︎ Bottle Manifest zstd (1.6.0)                                                 Verified     17.6KB/ 17.6KB
+✔︎ Bottle Manifest libtiff (4.7.2)                                              Verified     22.4KB/ 22.4KB
+✔︎ Bottle Manifest little-cms2 (2.20)                                           Verified     23.9KB/ 23.9KB
+✔︎ Bottle giflib (6.1.3)                                                        Downloaded  143.2KB/143.2KB
+✔︎ Bottle freetype (2.15.0)                                                     Downloaded    1.1MB/  1.1MB
+✔︎ Bottle libxdmcp (1.1.5)                                                      Downloaded   36.9KB/ 36.9KB
+✔︎ Bottle xorgproto (2026.1)                                                    Downloaded  720.4KB/720.4KB
+✔︎ Bottle libpng (1.6.59)                                                       Downloaded  459.4KB/459.4KB
+✔︎ Bottle libunistring (1.5)                                                    Downloaded    1.9MB/  1.9MB
+✔︎ Bottle pixman (0.46.4)                                                       Downloaded  404.7KB/404.7KB
+✔︎ Bottle Manifest openjdk (27.0.1.1)                                           Verified     49.2KB/ 49.2KB
+✔︎ Bottle cairo (1.18.6)                                                        Downloaded    1.6MB/  1.6MB
+✔︎ Bottle libxau (1.0.12)                                                       Downloaded   33.3KB/ 33.3KB
+✔︎ Bottle xz (5.8.5)                                                            Downloaded  809.4KB/809.4KB
+✔︎ Bottle libxext (1.3.7)                                                       Downloaded  109.5KB/109.5KB
+✔︎ Bottle graphite2 (1.3.15)                                                    Downloaded   92.4KB/ 92.4KB
+✔︎ Bottle icu4c@79 (79.1)                                                       Downloaded   32.1MB/ 32.1MB
+✔︎ Bottle lzo (2.10)                                                            Downloaded  148.2KB/148.2KB
+✔︎ Bottle webp (1.6.0)                                                          Downloaded  893.6KB/893.6KB
+✔︎ Bottle pcre2 (10.50)                                                         Downloaded    2.6MB/  2.6MB
+✔︎ Bottle lz4 (1.11.1)                                                          Downloaded  307.7KB/307.7KB
+✔︎ Bottle maven (3.10.3)                                                        Downloaded    9.4MB/  9.4MB
+✔︎ Bottle zstd (1.6.0)                                                          Downloaded  964.1KB/964.1KB
+✔︎ Bottle fontconfig (2.18.4)                                                   Downloaded  453.9KB/453.9KB
+✔︎ Bottle libxcb (1.17.0)                                                       Downloaded  993.0KB/993.0KB
+✔︎ Bottle libtiff (4.7.2)                                                       Downloaded    2.0MB/  2.0MB
+✔︎ Bottle harfbuzz (15.2.0)                                                     Downloaded    4.5MB/  4.5MB
+✔︎ Bottle libxrender (0.9.13)                                                   Downloaded   55.1KB/ 55.1KB
+✔︎ Bottle jpeg-turbo (3.2.2)                                                    Downloaded    1.3MB/  1.3MB
+✔︎ Bottle little-cms2 (2.20)                                                    Downloaded  435.2KB/435.2KB
+✔︎ Bottle libx11 (1.8.14)                                                       Downloaded    2.2MB/  2.2MB
+✔︎ Bottle gettext (1.0)                                                         Downloaded   10.3MB/ 10.3MB
+✔︎ Bottle glib (2.90.3)                                                         Downloaded    9.4MB/  9.4MB
+✔︎ Bottle openjdk (27.0.1.1)                                                    Downloaded  220.9MB/220.9MB
+==> Installing dependencies for maven: brotli, libpng, freetype, giflib, json-c, libunistring, gettext, fontconfig, pcre2, glib, xorgproto, libxau, libxdmcp, libxcb, libx11, libxext, libxrender, lzo, pixman, cairo, graphite2, icu4c@79, harfbuzz, jpeg-turbo, webp, xz, lz4, zstd, libtiff, little-cms2 and openjdk
+==> Installing maven dependency: brotli (1.2.1)
+==> Pouring brotli--1.2.1.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/brotli/1.2.1: 33 files, 1.9MB
+==> Installing maven dependency: libpng (1.6.59)
+==> Pouring libpng--1.6.59.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libpng/1.6.59: 28 files, 1.4MB
+==> Installing maven dependency: freetype (2.15.0)
+==> Pouring freetype--2.15.0.arm64_golden_gate.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/freetype/2.15.0: 68 files, 2.9MB
+==> Installing maven dependency: giflib (6.1.3)
+==> Pouring giflib--6.1.3.arm64_golden_gate.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/giflib/6.1.3: 19 files, 517.1KB
+==> Installing maven dependency: json-c (0.19)
+==> Pouring json-c--0.19.arm64_golden_gate.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/json-c/0.19: 34 files, 362.1KB
+==> Installing maven dependency: libunistring (1.5)
+==> Pouring libunistring--1.5.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libunistring/1.5: 59 files, 5.8MB
+==> Installing maven dependency: gettext (1.0)
+==> Pouring gettext--1.0.arm64_golden_gate.bottle.2.tar.gz
+🍺  /opt/homebrew/Cellar/gettext/1.0: 2,499 files, 34.9MB
+==> Installing maven dependency: fontconfig (2.18.4)
+==> Pouring fontconfig--2.18.4.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/fontconfig/2.18.4: 102 files, 1.9MB
+==> Installing maven dependency: pcre2 (10.50)
+==> Pouring pcre2--10.50.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/pcre2/10.50: 269 files, 8.7MB
+==> Installing maven dependency: glib (2.90.3)
+==> Pouring glib--2.90.3.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/glib/2.90.3: 502 files, 40.1MB
+==> Installing maven dependency: xorgproto (2026.1)
+==> Pouring xorgproto--2026.1.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/xorgproto/2026.1: 268 files, 4.1MB
+==> Installing maven dependency: libxau (1.0.12)
+==> Pouring libxau--1.0.12.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libxau/1.0.12: 21 files, 120.2KB
+==> Installing maven dependency: libxdmcp (1.1.5)
+==> Pouring libxdmcp--1.1.5.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libxdmcp/1.1.5: 12 files, 125.8KB
+==> Installing maven dependency: libxcb (1.17.0)
+==> Pouring libxcb--1.17.0.arm64_golden_gate.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/libxcb/1.17.0: 2,498 files, 7.4MB
+==> Installing maven dependency: libx11 (1.8.14)
+==> Pouring libx11--1.8.14.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libx11/1.8.14: 1,028 files, 7MB
+==> Installing maven dependency: libxext (1.3.7)
+==> Pouring libxext--1.3.7.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libxext/1.3.7: 88 files, 456.1KB
+==> Installing maven dependency: libxrender (0.9.13)
+==> Pouring libxrender--0.9.13.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/libxrender/0.9.13: 13 files, 215.8KB
+==> Installing maven dependency: lzo (2.10)
+==> Pouring lzo--2.10.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/lzo/2.10: 32 files, 562.8KB
+==> Installing maven dependency: pixman (0.46.4)
+==> Pouring pixman--0.46.4.arm64_golden_gate.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/pixman/0.46.4: 11 files, 1.4MB
+==> Installing maven dependency: cairo (1.18.6)
+==> Pouring cairo--1.18.6.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/cairo/1.18.6: 58 files, 4.6MB
+==> Installing maven dependency: graphite2 (1.3.15)
+==> Pouring graphite2--1.3.15.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/graphite2/1.3.15: 19 files, 258.8KB
+==> Installing maven dependency: icu4c@79 (79.1)
+==> Pouring icu4c@79--79.1.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/icu4c@79/79.1: 279 files, 88.6MB
+==> Installing maven dependency: harfbuzz (15.2.0)
+==> Pouring harfbuzz--15.2.0.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/harfbuzz/15.2.0: 96 files, 16.7MB
+==> Installing maven dependency: jpeg-turbo (3.2.2)
+==> Pouring jpeg-turbo--3.2.2.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/jpeg-turbo/3.2.2: 47 files, 4.1MB
+==> Installing maven dependency: webp (1.6.0)
+==> Pouring webp--1.6.0.arm64_golden_gate.bottle.1.tar.gz
+🍺  /opt/homebrew/Cellar/webp/1.6.0: 64 files, 2.5MB
+==> Installing maven dependency: xz (5.8.5)
+==> Pouring xz--5.8.5.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/xz/5.8.5: 96 files, 2.7MB
+==> Installing maven dependency: lz4 (1.11.1)
+==> Pouring lz4--1.11.1.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/lz4/1.11.1: 28 files, 835.7KB
+==> Installing maven dependency: zstd (1.6.0)
+==> Pouring zstd--1.6.0.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/zstd/1.6.0: 35 files, 2.7MB
+==> Installing maven dependency: libtiff (4.7.2)
+==> Pouring libtiff--4.7.2.arm64_golden_gate.bottle.2.tar.gz
+🍺  /opt/homebrew/Cellar/libtiff/4.7.2: 493 files, 9MB
+==> Installing maven dependency: little-cms2 (2.20)
+==> Pouring little-cms2--2.20.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/little-cms2/2.20: 23 files, 1.4MB
+==> Installing maven dependency: openjdk (27.0.1.1)
+==> Pouring openjdk--27.0.1.1.arm64_golden_gate.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/openjdk/27.0.1.1: 535 files, 391.3MB
+==> Installing maven
+==> Pouring maven--3.10.3.all.bottle.tar.gz
+🍺  /opt/homebrew/Cellar/maven/3.10.3: 94 files, 10.8MB
+```
+
+**end
+
+---

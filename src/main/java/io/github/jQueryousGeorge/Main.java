@@ -19,7 +19,7 @@ public class Main {
     public static void main(String[] args) {
 //        `new Properties();` call: Creates an empty
 //        dictionary-like object built specifically to hold
-//        `key=valu`e pairs from `.properties` files.
+//        `key=value` pairs from `.properties` files.
         Properties props = new Properties();
         LOGGER.info("Application starting...");
 
@@ -32,10 +32,9 @@ public class Main {
             }
 
             props.load(input);
-            props.stringPropertyNames()
-                    .stream()
-                    .sorted()
-                    .forEach(key -> LOGGER.info(key));
+            props.stringPropertyNames().stream().sorted().forEach(
+                    key -> LOGGER.info(key)
+            );
 
         } catch (IOException ex) {
             LOGGER.log(Level.SEVERE, "Unable to load messages_en.properties", ex);
