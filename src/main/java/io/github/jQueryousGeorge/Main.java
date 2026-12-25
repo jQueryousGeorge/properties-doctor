@@ -17,6 +17,9 @@ public class Main {
 //    containing the `main` method Java will execute first.
 
     public static void main(String[] args) {
+//        `new Properties();` call: Creates an empty
+//        dictionary-like object built specifically to hold
+//        `key=valu`e pairs from `.properties` files.
         Properties props = new Properties();
         LOGGER.info("Application starting...");
 
