@@ -23,7 +23,8 @@ public class Main {
             Main.class.getName()
     );
 
-    static void main(String[] args) throws IOException {
+    @SuppressWarnings("UnnecessaryModifier") // for the public keyword on `main` method
+    public static void main(String[] args) throws IOException {
         LOGGER.info("App is starting...");
         Properties props = new Properties();
         Path filePath = Path.of("src/main/resources/messages_en.properties");
