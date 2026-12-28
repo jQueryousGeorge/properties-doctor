@@ -182,7 +182,7 @@ Control which parts of your program can see or access a class, variable, or meth
 * **`public`** — Accessible from anywhere in your entire project (other classes and packages).
 * **`private`** — Accessible **only** inside the exact class where it is declared.
 * **`protected`** — Accessible in the same package, plus subclasses.
-* **(no keyword)** — Java's default, called **package-private**: accessible only to classes in the same package.
+* **(no keyword)* * — Java's default, called **package-private**: accessible only to classes in the same package.
 
 Each member has its own access level, so being inside a `public` class doesn't make a method `public`. Variables declared *inside* a method (like `props` and `keys`) can't have an **access modifier**.
 
@@ -246,6 +246,64 @@ public class LoggerHelper {
 }
 ```
 
+###### Full example: static and non-static side by side
+
+Save this as `Dog.java` and run it with `java Dog.java`:
+
+```java
+public class Dog {
+    private String name; // each Dog object gets its own name
+
+    // Constructor: runs when you write new Dog("...")
+    public Dog(String name) {
+        this.name = name; // this = the object being made
+    }
+
+    // NON-STATIC: needs a particular dog, because it uses that dog's name
+    public void bark() {
+        System.out.println(name + " says woof!");
+    }
+
+    // STATIC: needs no dog, because everything it uses comes in through the ( )
+    public static int toHumanYears(int dogYears) {
+        return dogYears * 7;
+    }
+
+    public static void main(String[] args) {
+        // Static: class name before the dot, no object needed
+        System.out.println(Dog.toHumanYears(3));
+
+        // Non-static: make the objects first, then put the object before the dot
+        Dog rex = new Dog("Rex");
+        Dog bella = new Dog("Bella");
+
+        rex.bark();
+        bella.bark();
+
+        // Dog.bark(); // won't compile: which dog should bark?
+    }
+}
+```
+
+Output:
+
+```text
+21
+Rex says woof!
+Bella says woof!
+```
+
+* **`Dog.toHumanYears(3)` (static):** the answer is the same for every dog, so no object is needed.
+* **`rex.bark()` and `bella.bark()` (non-static):** the same method gives different results, because each object has its own `name`.
+* **`Dog.bark()` (won't compile):** `Dog` is the blueprint, not a particular dog, so Java doesn't know whose `name` to use.
+
+The same pattern in this project:
+
+| Dog example | Properties Doctor |
+| :--- | :--- |
+| `Dog.toHumanYears(3)` | `Path.of("...")` |
+| `Dog rex = new Dog("Rex");` | `Properties props = new Properties();` |
+| `rex.bark()` | `props.load(messages)` |
 
 ### Lesson 5: How types connect
 
